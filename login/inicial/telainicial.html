@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almoxarifado - Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="inicial.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>ALMOXARIFADO</h2>
+        <nav aria-label="Menu Principal">
+            <ul>
+                <li><a href="#" class="active" aria-current="page"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Visão Geral</a></li>
+                <li><a href="#"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Estoque</a></li>
+                <li><a href="#"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Pedidos</a></li>
+                <li><a href="#"><i class="fa-solid fa-users" aria-hidden="true"></i> Fornecedores</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="config-btn"><i class="fa-solid fa-gear" aria-hidden="true"></i> Configurações</a>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Dashboard</h1>
+        </header>
+
+        <section class="cards-container" aria-label="Resumo do Estoque">
+            <div class="card">
+                <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                <h3>3.450</h3>
+                <p>Total em Estoque</p>
+            </div>
+            <div class="card alert">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <h3>24</h3>
+                <p>Abaixo do Mínimo</p>
+            </div>
+            <div class="card warning">
+                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <h3>12</h3>
+                <p>Pedidos Pendentes</p>
+            </div>
+        </section>
+
+        <section class="shortcuts" aria-label="Ações Rápidas">
+            <button class="btn-shortcut btn-entrada" aria-label="Registrar Nova Entrada">
+                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Nova Entrada
+            </button>
+            <button class="btn-shortcut btn-saida" aria-label="Registrar Nova Saída">
+                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Nova Saída
+            </button>
+        </section>
+
+        <section class="chart-section" aria-label="Gráfico de Movimentação">
+            <h2>Movimentação (Últimos 7 dias)</h2>
+            <div class="chart-container">
+                <canvas id="movimentacaoChart" aria-label="Gráfico de barras mostrando entradas e saídas da semana"></canvas>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
